@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.2",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://rbyqqstjnbkdzhbnqmbg.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "adsense-insights",
+      "version": "0.1.0",
+      "title": "AdSense Insights"
+    },
+    "tools": [
+      {
+        "name": "get_performance_summary",
+        "title": "Get performance summary",
+        "description": "Return blended spend, revenue, conversions, ROAS, platform split and funnel totals for the dashboard's reporting period.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "days": {
+              "description": "How many of the most recent days to summarise. Defaults to all 14.",
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_campaigns",
+        "title": "List campaigns",
+        "description": "List Meta and Google Ads campaigns with spend, impressions, clicks, conversions, CTR, CPA and ROAS. Optionally filter by platform or delivery status.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "platform": {
+              "description": "Only return campaigns on this ad platform.",
+              "type": "string",
+              "enum": [
+                "meta",
+                "google"
+              ]
+            },
+            "status": {
+              "description": "Only return campaigns with this delivery status.",
+              "type": "string",
+              "enum": [
+                "Active",
+                "Paused",
+                "Learning",
+                "Ended"
+              ]
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_creatives",
+        "title": "List creatives",
+        "description": "List ad creatives with format, spend, CTR, CPA, ROAS and a fatigue score, optionally filtered by platform or minimum fatigue.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "platform": {
+              "description": "Filter by ad platform.",
+              "type": "string",
+              "enum": [
+                "meta",
+                "google"
+              ]
+            },
+            "minFatigue": {
+              "description": "Only return creatives whose fatigue score is at least this value (0-100).",
+              "type": "number"
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_campaign_notes",
+        "title": "List campaign notes",
+        "description": "List the signed-in user's private campaign notes, newest first. Optionally filter to one campaign.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "campaignId": {
+              "description": "Only return notes for this campaign id.",
+              "type": "string"
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "create_campaign_note",
+        "title": "Create campaign note",
+        "description": "Save a private note about a campaign for the signed-in user (for example an optimisation decision or a budget change reason).",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "campaignId": {
+              "type": "string",
+              "description": "Campaign id the note belongs to, e.g. cmp_01."
+            },
+            "campaignName": {
+              "type": "string",
+              "description": "Human-readable campaign name."
+            },
+            "note": {
+              "type": "string",
+              "description": "The note text."
+            },
+            "pinned": {
+              "description": "Pin this note to the top of the list.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "campaignId",
+            "campaignName",
+            "note"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "delete_campaign_note",
+        "title": "Delete campaign note",
+        "description": "Permanently delete one of the signed-in user's campaign notes by id.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Id of the note to delete."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
