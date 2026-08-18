@@ -1,0 +1,7 @@
+node_modules
+.mongo-data
+.git
+.env
+.env.local
+server/.env
+dist
